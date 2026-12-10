@@ -15,8 +15,14 @@
 Python 解析、更新、去重、时区、缺日期、错误快照回退、陈旧版本拒绝、备份恢复均通过。Chromium 桌面 1280px 和移动 390px 均覆盖来源、热点、刷新、空结果、键盘展开、子路径、横向溢出检查。见本目录截图。
 
 ## 待验证
-公开 Pages 实际 URL 和线上缓存、Docker 从零启动及 48 小时持续观测。
+48 小时持续观测尚待完成。
 
 用临时配置将每源间隔设为 30 秒，真实自托管进程完成两次计划抓取。三源均成功，去重后分别保留 60、10、10 条。
 
 真实服务的手动刷新端点返回 202。Chromium 在自托管页面筛选 IT之家、展开摘要并读取了原文链接。停止进程，备份、移除测试库、还原并重启，三源条目仍可读取。
+
+## 线上发行验证 · 2026-12-10
+
+- [公开演示](https://ximinhu66.github.io/rss-orbit/#hot) 冷启动可直接进入今日热点。浏览器展开摘要后可见内容及来源链接。
+- [Compose CI](https://github.com/XiminHu66/rss-orbit/actions/runs/48671943426) 在干净 runner 构建镜像、启动 HTTP 服务、触发刷新，并将 SQLite 备份恢复进全新命名卷。
+- [v1.0.0](https://github.com/XiminHu66/rss-orbit/releases/tag/v1.0.0) 实际下载的 Demo ZIP 通过解压校验，SHA-256 为 `2a825c4e3bda97fda9f247bb7863eed05fa3c96e991e711aa6825a362a882495`。
