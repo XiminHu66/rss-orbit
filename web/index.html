@@ -1,5 +1,22 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSS Orbit · 阅读台</title><link rel="stylesheet" href="./style.css">
-<header><div class="brand"><i aria-hidden="true">◉</i> RSS Orbit</div><span>阅读台</span><a href="https://github.com/XiminHu66/rss-orbit">GitHub ↗</a></header>
-<main><aside><h2>阅读视图</h2><nav id="views"></nav><h2>订阅来源</h2><nav id="sources"></nav></aside>
-<section class="reader"><div class="top"><div><small id="edition"></small><h1 id="title">常看来源</h1></div><button id="refresh">↻ 刷新</button></div><p id="status" role="status"></p><div class="filter"><input type="search" id="search" placeholder="搜索标题或摘要" aria-label="搜索标题或摘要"><span id="count"></span></div><div id="items"></div></section></main>
-<script src="./mode.js"></script><script src="./app.js" defer></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RSS Orbit · 信息收件箱</title><link rel="stylesheet" href="./style.css">
+<div class="app-shell">
+<aside class="sidebar" id="sidebar" aria-label="导航">
+  <div class="brand-row"><a class="brand" href="#all"><span class="brand-mark">◉</span><strong>RSS ORBIT</strong></a><button class="mobile-close" aria-label="关闭菜单">×</button></div>
+  <nav class="main-nav" id="views" aria-label="阅读视图"></nav>
+  <section class="side-section"><div class="side-title">分类</div><nav id="categories" aria-label="分类"></nav></section>
+  <section class="side-section feeds-section"><div class="side-title">订阅源 <small id="sourceCount"></small></div><nav id="sources" aria-label="订阅源"></nav></section>
+  <footer class="side-footer"><a href="https://github.com/XiminHu66/rss-orbit">GitHub ↗</a><div class="sync-line" id="edition"></div></footer>
+</aside>
+<button class="scrim" aria-label="收起导航" tabindex="-1"></button>
+<main class="workspace">
+<header class="topbar"><div class="top-title"><button class="mobile-menu" aria-label="打开菜单" aria-controls="sidebar">☰</button><h1 id="title">全部文章</h1></div>
+<div class="top-actions"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索标题、摘要或来源" placeholder="搜索文章"><kbd>/</kbd></label><button class="icon-button" id="refresh" aria-label="刷新数据" title="刷新数据">↻</button><button class="icon-button" id="theme" aria-label="切换主题" title="切换主题">◐</button></div></header>
+<section class="toolbar" aria-label="文章工具栏"><div class="filter-group" id="filters"></div><div class="toolbar-actions"><button id="sort">最新优先 ↓</button></div></section>
+<div class="content-grid"><section class="article-column"><div class="summary-strip"><div><strong id="count">0</strong><span>篇文章</span></div><span id="status" role="status"></span></div><div class="article-list" id="items"></div><p class="empty-state" id="empty" hidden>没有符合条件的文章。</p></section>
+<aside class="reader-panel" aria-label="文章预览" id="panel"><div class="reader-empty" id="placeholder"><span>◌</span><h2>选择一篇文章</h2><p>查看摘要、收藏，或前往原文。</p></div>
+<article id="readerArticle" hidden><div class="reader-head"><div class="reader-source"><span id="initial"></span><div><strong id="source"></strong><small id="date"></small></div></div><button id="close" aria-label="关闭预览">×</button></div><div class="reader-body"><span class="reader-category" id="category"></span><h2 id="headline"></h2><p id="summary"></p></div><div class="reader-actions"><button id="save"></button><button id="read"></button><a id="original" target="_blank" rel="noopener noreferrer"></a></div></article></aside>
+</div></main></div><script src="./mode.js"></script><script src="./app.js" defer></script>
+</html>
