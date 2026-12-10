@@ -1,0 +1,29 @@
+name: Self-hosted deployment
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build from scratch and start
+        run: |
+          docker compose up -d --build
+          curl --retry-all-errors --retry 12 --retry-delay 2 -fsS http://localhost:8080/api/feed > /tmp/orbit.json
+          python -c 'import json; s=json.load(open("/tmp/orbit.json")); assert not s["demo"] and len(s["sources"])==3'
+          curl -fsS http://localhost:8080/ | grep -F 'RSS Orbit'
+          curl -fsS -X POST -H 'X-Orbit-Refresh: 1' http://localhost:8080/api/refresh
+      - name: Restore the database into a new volume
+        run: |
+          docker compose exec -T orbit python -c 'import sqlite3; d=sqlite3.connect("data/orbit.sqlite"); d.execute("CREATE TABLE acceptance(value TEXT)"); d.execute("INSERT INTO acceptance VALUES (?)",("before backup",)); d.commit()'
+          docker compose stop orbit
+          docker compose cp orbit:/app/data/orbit.sqlite /tmp/orbit.sqlite
+          docker compose down -v
+          docker compose run --rm --no-deps -T orbit sh -c 'cat > data/orbit.sqlite' < /tmp/orbit.sqlite
+          docker compose up -d
+          curl --retry-all-errors --retry 10 --retry-delay 1 -fsS http://localhost:8080/api/feed > /dev/null
+          docker compose exec -T orbit python -c 'import sqlite3; d=sqlite3.connect("data/orbit.sqlite"); assert d.execute("SELECT value FROM acceptance").fetchone()==("before backup",)'
+      - if: failure()
+        run: docker compose logs
