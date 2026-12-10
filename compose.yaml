@@ -1,0 +1,10 @@
+services:
+  orbit:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+    volumes:
+      - orbit-cache:/app/data
+      - ./sources.json:/app/sources.json:ro
+volumes:
+  orbit-cache:

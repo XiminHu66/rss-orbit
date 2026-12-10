@@ -1,0 +1,92 @@
+{
+  "demo": true,
+  "asOf": 1796835600.0,
+  "sources": [
+    {
+      "id": "lab",
+      "name": "城市观察",
+      "category": "城市",
+      "success": 1796832000.0,
+      "stale": false
+    },
+    {
+      "id": "field",
+      "name": "田野笔记",
+      "category": "自然",
+      "success": 1796832000.0,
+      "stale": false
+    },
+    {
+      "id": "code",
+      "name": "开源手记",
+      "category": "开发",
+      "success": 1796832000.0,
+      "stale": false
+    },
+    {
+      "id": "archive",
+      "name": "档案室",
+      "category": "文化",
+      "success": 1796832000.0,
+      "stale": true
+    }
+  ],
+  "items": [
+    {
+      "id": "0",
+      "source": "lab",
+      "title": "街区树荫地图更新，步行路线多了一种选法",
+      "summary": "志愿者在同一时段记录路面日照。新版样图把树荫与步行距离并列，方便比较绕行一条街的效果。",
+      "url": "https://www.si.edu/",
+      "published": "2026-12-09T17:00:00+00:00"
+    },
+    {
+      "id": "1",
+      "source": "field",
+      "title": "一条步道上的四次记录，如何画出树荫的变化",
+      "summary": "沿线观察点保留原始时间，午后照片与清晨记录分别归档。",
+      "url": "https://www.nps.gov/",
+      "published": "2026-12-09T15:00:00+00:00"
+    },
+    {
+      "id": "2",
+      "source": "code",
+      "title": "为小工具保留离线快照",
+      "summary": "抓取成功后才替换缓存；下一次请求失败时，读者仍能看到原来的时间和内容。",
+      "url": "https://go.dev/blog/",
+      "published": "2026-12-09T13:00:00+00:00"
+    },
+    {
+      "id": "3",
+      "source": "lab",
+      "title": "社区图书馆试行晚间取书",
+      "summary": "读者预约后可在闭馆前领取，试行期间按周统计使用次数。",
+      "url": "https://www.si.edu/",
+      "published": "2026-12-09T11:00:00+00:00"
+    },
+    {
+      "id": "4",
+      "source": "field",
+      "title": "雨后观察：池塘边的第一片新叶",
+      "summary": "观察卡同时记录叶片大小、天气和拍摄方向。",
+      "url": "https://www.nps.gov/",
+      "published": "2026-12-09T09:00:00+00:00"
+    },
+    {
+      "id": "5",
+      "source": "code",
+      "title": "当一个很长的中文标题出现在窄屏阅读器里，怎样保留完整信息和清晰的来源标注",
+      "summary": "标题自动换行，展开后可以逐条核对摘要。",
+      "url": "https://go.dev/blog/",
+      "published": "2026-12-09T07:00:00+00:00"
+    },
+    {
+      "id": "6",
+      "source": "archive",
+      "title": "馆藏手稿整理札记",
+      "summary": "这条样例缺少发布日期，保留在常看来源中。",
+      "url": "https://www.loc.gov/",
+      "published": null
+    }
+  ]
+}

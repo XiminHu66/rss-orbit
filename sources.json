@@ -1,0 +1,5 @@
+[
+  {"id":"ithome","name":"IT之家","category":"科技","url":"https://www.ithome.com/rss/","enabled":true,"interval":1800},
+  {"id":"rust","name":"Rust Blog","category":"开发","url":"https://blog.rust-lang.org/feed.xml","enabled":true,"interval":3600},
+  {"id":"go","name":"The Go Blog","category":"开发","url":"https://go.dev/blog/feed.atom","enabled":true,"interval":3600}
+]
