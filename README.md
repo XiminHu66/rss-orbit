@@ -1,33 +1,79 @@
 # RSS Orbit
-[在线体验](https://ximinhu66.github.io/rss-orbit/) · [自托管](#自托管)
 
-中文短讯阅读台。选来源、按关键词筛选、点标题在右侧预览摘要（手机上全屏阅读），再去原站阅读全文。今日热点显示过去 24 小时发布的条目，按发布时间倒序。缺日期的条目排在常看列表末尾。侧栏可按分类、订阅源、未读或今日热点筛选。收藏、已读状态和主题保存在当前浏览器。公开 Demo 采用固定日期的原创样例。刷新按钮会重新载入这份快照。
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-## 自托管
-```bash
+A self-hosted RSS and Atom reader. Pick a feed on the left, scan headlines in the middle and open a summary on the right. On a phone, tap a headline for a full-screen preview. The interface is in Chinese.
+
+[Try the reader](https://ximinhu66.github.io/rss-orbit/) · [Mobile screenshot](evidence/demo-390.png)
+
+![Feed navigation, headlines and the selected article](evidence/demo-1920.png)
+
+## Read your first article
+
+1. Open the demo and select a feed under **订阅源**. On a phone, open the ☰ menu first.
+2. Select a headline to read its summary. Use the source link at the bottom of the preview to visit the publisher. The public demo contains dated sample stories; refreshing reloads that snapshot.
+3. Choose **收藏** to save an item, then filter with **已收藏**. Use **标为已读** to update its read state. Search matches titles, summaries and source names. **今日热点** lists the past 24 hours in time order.
+4. Press `/` to search, `j` or `k` to move between articles, `s` to toggle a favorite and `Esc` to close the preview. Read state, favorites and theme are saved in this browser.
+
+## Run a live reader with Docker
+
+Install Git and Docker with Compose, start Docker, then run these commands in a terminal.
+
+```sh
 git clone https://github.com/XiminHu66/rss-orbit.git
 cd rss-orbit
 docker compose up -d --build
 ```
-打开 http://localhost:8080 。首次抓取逐源完成。也可安装 Python 3.11+、curl 8.4+ 后运行 `python orbit.py`。Python 方式默认监听全部接口；Compose 默认仅在回环地址发布。互联网部署请在反向代理终止 HTTPS。
 
-管理员编辑 sources.json，重启服务即可生效。每条配置含稳定 ID、显示名、分类、HTTPS URL、启用状态和以秒为单位的刷新间隔。条目先按同源 ID 去重，再回退到规范化链接，每源保留 100 条。最近抓取、最近成功和发布时间分别存储。手动刷新限频，失败退避，保留最后成功快照。网络出站默认解析和校验地址并固定连接 IP；每次重定向重新验证。有受控出站代理的部署可显式设置 ORBIT_TRUSTED_PROXY，该代理必须拦截私网目标，代理模式仅允许同源重定向。
+Open <http://localhost:8080>. The three starter feeds populate independently. Select **Rust Blog** and open a headline to check the first fetch. If it is still empty, check the feed status at <http://localhost:8080/api/feed> and the service output with `docker compose logs orbit`. Compose publishes on the loopback interface. For remote HTTPS access, put a reverse proxy in front of the service.
 
-## 备份与恢复
-Compose 使用命名卷 orbit-cache。先备份 sources.json，再执行：
-```bash
+## Add a subscription
+
+Edit the JSON array in [sources.json](sources.json). Each object is one subscription. This working entry is already included. To add another, append an object with a unique, stable ID and its public HTTPS RSS or Atom URL.
+
+```json
+{"id":"rust","name":"Rust Blog","category":"开发","url":"https://blog.rust-lang.org/feed.xml","enabled":true,"interval":3600}
+```
+
+The sidebar shows the name and category. The interval is in seconds (3600 = hourly). Set `enabled` to `false` to pause a feed. After saving, run the following and reload the page. Failed requests retry with backoff and preserve the last successful articles, up to 100 per feed.
+
+```sh
+python -m json.tool sources.json
+docker compose up -d --force-recreate orbit
+```
+
+## Back up, restore and update
+
+In a POSIX shell, run this from the repository. Keep the two backup files together. The database contains the server feed cache. Favorites and read state belong to each browser.
+
+```sh
+cp sources.json sources.backup.json
 docker compose stop orbit
 docker compose cp orbit:/app/data/orbit.sqlite ./orbit-backup.sqlite
 docker compose start orbit
 ```
-恢复时停止服务，把备份复制回同一路径，确认数据文件对容器用户 orbit 可写，恢复 sources.json 并启动。回退前先备份，再检出已验证版本，运行 `docker compose up -d --build`。首次发行需保留自己的上一部署副本。
 
-## 测试与 Pages
-```bash
+To restore, first back up any current data you want to keep. From the target checkout run the following with the saved files.
+
+```sh
+docker compose stop orbit
+cp sources.backup.json sources.json
+docker compose run --rm --no-deps -T orbit sh -c 'cat > data/orbit.sqlite' < orbit-backup.sqlite
+docker compose up -d --force-recreate orbit
+```
+
+To update, back up first, run `git pull --ff-only` and `docker compose up -d --build`, then check an article. Keep a copy of custom source settings before pulling.
+
+## Run from source and test
+
+With Python 3.11+ and curl 8.4+, run `python orbit.py` in the checkout to serve live feeds on port 8080. This mode listens on all interfaces. To build and test the static demo instead, run the following with Python in a virtual environment.
+
+```sh
 python -m unittest -v
 python build.py dist
 python -m pip install playwright
 python -m playwright install chromium
 python browser_test.py dist
 ```
-Pages Source 设为 GitHub Actions。推送 main 构建测试后部署，标签 v1.0.0 触发发行。链接使用相对资源路径和 hash 视图，可直接复制来源页。依赖和数据来源见 NOTICE.md；运行证据见 evidence。
+
+[Release notes](CHANGELOG.md) · [Apache License 2.0](LICENSE) · [Third-party notices](NOTICE.md)
